@@ -16,6 +16,9 @@
   direction: ROS_TO_GZ
   lazy: false
 
+# Odometry publishes the robot's estimated pose and velocity in the odom frame.
+# The Gazebo DiffDrive plugin provides this data as /model/my_bot/odometry;
+# this bridge exposes it to ROS 2 as /odom for localization and navigation.
 - ros_topic_name: "/odom"
   gz_topic_name: "/model/my_bot/odometry"
   ros_type_name: "nav_msgs/msg/Odometry"
@@ -23,6 +26,9 @@
   direction: GZ_TO_ROS
   lazy: false
 
+# TF messages describe the relative poses and rotations between coordinate frames.
+# The Gazebo pose stream is bridged to ROS 2 as /tf so Nav2 and the rest of the
+# robot software can maintain a consistent transform tree.
 - ros_topic_name: "/tf"
   gz_topic_name: "/model/my_bot/tf"
   ros_type_name: "tf2_msgs/msg/TFMessage"
