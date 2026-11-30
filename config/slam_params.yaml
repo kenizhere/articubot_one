@@ -1,0 +1,19 @@
+# Placeholder SLAM params — interface contract only.
+# TODO(SLAM owner): replace with a full slam_toolbox (or other) config.
+
+slam_toolbox:
+  ros__parameters:
+    # TODO(SLAM owner): confirm
+    use_sim_time: true
+
+    odom_frame: odom
+    map_frame: map
+    base_frame: base_link
+    scan_topic: /scan
+
+    # TODO(SLAM owner): mapping vs localization mode
+    mode: mapping
+
+    # TODO(SLAM owner): tune for world scale
+    resolution: 0.05
+    max_laser_range: 10.0
