@@ -41,7 +41,7 @@ def generate_launch_description():
     )
 
     # Direction: [ = GZ->ROS, ] = ROS->GZ
-    # Start after spawn so /scan publisher already exists (avoids missed subscriptions).
+    # Start after spawn so /scan publisher already exists.
     bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
@@ -61,7 +61,7 @@ def generate_launch_description():
         output='screen',
     )
 
-    # Dedicated scan bridge — easier to see in `ros2 node list` / logs if it fails.
+    # Dedicated scan bridge (this is the setup that published /scan successfully).
     scan_bridge = Node(
         package='ros_gz_bridge',
         executable='parameter_bridge',
